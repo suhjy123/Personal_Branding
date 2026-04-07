@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 협업 전문가 | 랜딩 페이지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #7c5cbf;
+      --primary-light: #a78bdc;
+      --primary-soft: #ede9f8;
+      --accent: #f472b6;
+      --bg: #ffffff;
+      --bg-soft: #faf9ff;
+      --text-main: #1a1a2e;
+      --text-sub: #5a5a7a;
+      --text-muted: #9999bb;
+      --card-border: rgba(124, 92, 191, 0.12);
+      --shadow-soft: 0 4px 24px rgba(124, 92, 191, 0.10);
+      --shadow-card: 0 2px 16px rgba(124, 92, 191, 0.08);
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ─── HERO ─────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 28px 60px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #fdfcff 0%, #f3effe 50%, #fce7f3 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(167, 139, 220, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 32px rgba(124, 92, 191, 0.25);
+    }
+
+    .hero-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-tagline {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text-sub);
+      line-height: 1.7;
+      max-width: 420px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-tagline strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--primary), #9d6fdf);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 15px 28px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(124, 92, 191, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(124, 92, 191, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+      box-shadow: 0 3px 12px rgba(124, 92, 191, 0.25);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 13px 24px;
+      border-radius: 100px;
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-scroll {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, var(--primary-light), transparent);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollDown {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.6); opacity: 0.4; }
+    }
+
+    /* ─── SECTION COMMON ───────────────────────── */
+    section {
+      padding: 72px 24px;
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    /* ─── ABOUT ────────────────────────────────── */
+    .about {
+      background: var(--bg);
+    }
+
+    .about-quote {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #f8f5ff, #fdf2f8);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-quote::before {
+      content: '"';
+      position: absolute;
+      top: -8px;
+      left: 16px;
+      font-size: 80px;
+      font-family: Georgia, serif;
+      color: var(--primary-light);
+      opacity: 0.3;
+      line-height: 1;
+    }
+
+    .about-quote p {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-quote p em {
+      font-style: normal;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .about-stats {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ─── TOPICS ───────────────────────────────── */
+    .topics {
+      background: var(--bg-soft);
+    }
+
+    .topics-grid {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topic-card {
+      background: #fff;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--accent));
+      border-radius: 4px 0 0 4px;
+    }
+
+    .topic-card:active {
+      transform: scale(0.99);
+    }
+
+    .topic-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .topic-icon-1 { background: linear-gradient(135deg, #ede9f8, #ddd6f3); }
+    .topic-icon-2 { background: linear-gradient(135deg, #fdf2f8, #fce7f3); }
+    .topic-icon-3 { background: linear-gradient(135deg, #e0f2fe, #dbeafe); }
+
+    .topic-content {}
+
+    .topic-number {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .topic-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .topic-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.7;
+    }
+
+    /* ─── CTA ──────────────────────────────────── */
+    .cta {
+      background: var(--bg);
+      text-align: center;
+      padding: 64px 24px 80px;
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, var(--primary) 0%, #9d6fdf 60%, #c084fc 100%);
+      border-radius: 28px;
+      padding: 40px 28px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(124, 92, 191, 0.35);
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .cta-card::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -30px;
+      width: 220px;
+      height: 220px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .cta-emoji {
+      font-size: 40px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .cta-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-desc {
+      font-size: 14px;
+      opacity: 0.85;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 15px 32px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-white:active {
+      transform: scale(0.97);
+    }
+
+    .cta-note {
+      margin-top: 16px;
+      font-size: 12px;
+      opacity: 0.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── FOOTER ───────────────────────────────── */
+    footer {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--card-border);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ─── ANIMATIONS ───────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up:nth-child(1) { transition-delay: 0s; }
+    .fade-up:nth-child(2) { transition-delay: 0.08s; }
+    .fade-up:nth-child(3) { transition-delay: 0.16s; }
+    .fade-up:nth-child(4) { transition-delay: 0.24s; }
+
+    /* ─── HERO IMMEDIATE ANIMATION ─────────────── */
+    .hero-badge { animation: heroFade 0.6s ease 0.1s both; }
+    .hero-avatar { animation: heroFade 0.6s ease 0.25s both; }
+    .hero-name { animation: heroFade 0.6s ease 0.35s both; }
+    .hero-tagline { animation: heroFade 0.6s ease 0.45s both; }
+    .hero-cta-group { animation: heroFade 0.6s ease 0.55s both; }
+    .hero-scroll { animation: heroFade 0.6s ease 0.7s both; }
+
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── PC / TABLET RESPONSIVE (768px+) ──────── */
+    @media (min-width: 768px) {
+      .hero {
+        padding: 100px 48px 80px;
+      }
+
+      .hero::before {
+        width: 500px;
+        height: 500px;
+        top: -120px;
+        right: -120px;
+      }
+
+      .hero::after {
+        width: 400px;
+        height: 400px;
+        bottom: -100px;
+        left: -100px;
+      }
+
+      .hero-avatar {
+        width: 108px;
+        height: 108px;
+        font-size: 46px;
+      }
+
+      .hero-name {
+        font-size: 42px;
+      }
+
+      .hero-tagline {
+        font-size: 18px;
+        max-width: 520px;
+      }
+
+      .hero-cta-group {
+        flex-direction: row;
+        justify-content: center;
+        max-width: none;
+        width: auto;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        font-size: 16px;
+        padding: 16px 36px;
+      }
+
+      section {
+        padding: 96px 48px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .section-desc {
+        font-size: 16px;
+        max-width: 600px;
+      }
+
+      /* About — 2-col layout on PC */
+      .about .section-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+
+      .about-left {}
+
+      .about-right {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding-top: 8px;
+      }
+
+      .about-quote {
+        margin-top: 0;
+        padding: 32px 28px;
+      }
+
+      .about-quote p {
+        font-size: 16px;
+      }
+
+      .about-stats {
+        margin-top: 0;
+      }
+
+      .stat-number {
+        font-size: 32px;
+      }
+
+      /* Topics — 3-col grid on PC */
+      .topics .section-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 48px;
+        align-items: start;
+      }
+
+      .topics-header {
+        grid-column: 1 / -1;
+      }
+
+      .topics-grid {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .topic-card {
+        flex-direction: column;
+        gap: 16px;
+        padding: 28px 24px;
+      }
+
+      .topic-card::after {
+        width: 100%;
+        height: 4px;
+        top: 0;
+        left: 0;
+        border-radius: 4px 4px 0 0;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+      }
+
+      .topic-icon {
+        width: 56px;
+        height: 56px;
+        font-size: 26px;
+      }
+
+      .topic-title {
+        font-size: 17px;
+      }
+
+      .topic-desc {
+        font-size: 14px;
+      }
+
+      .topic-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(124, 92, 191, 0.14);
+      }
+
+      /* CTA */
+      .cta {
+        padding: 96px 48px;
+      }
+
+      .cta-card {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 56px 48px;
+      }
+
+      .cta-title {
+        font-size: 30px;
+      }
+
+      .cta-desc {
+        font-size: 16px;
+      }
+
+      .btn-white {
+        width: auto;
+        padding: 16px 48px;
+        font-size: 16px;
+      }
+
+      footer {
+        padding: 36px 48px;
+      }
+
+      .footer-logo {
+        font-size: 18px;
+      }
+
+      .footer-copy {
+        font-size: 13px;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .hero-name {
+        font-size: 52px;
+      }
+
+      .hero-tagline {
+        font-size: 20px;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HERO ─────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span> AI 협업 전문가</div>
+    <div class="hero-avatar">🤖</div>
+    <h1 class="hero-name">AI와 함께 일하는 법</h1>
+    <p class="hero-tagline">
+      AI 활용이 막막한 직장인에게<br />
+      <strong>실무에 바로 쓰는 AI 협업법</strong>을 알려드립니다
+    </p>
+    <div class="hero-cta-group">
+      <a href="https://forms.gle/TKniXWMwYWUXFSqWA" target="_blank" rel="noopener" class="btn-primary">
+        ☕ 커피챗 신청하기
+      </a>
+      <a href="#topics" class="btn-ghost">
+        콘텐츠 살펴보기 ↓
+      </a>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <div class="about-left">
+        <div class="section-label">✦ About</div>
+        <h2 class="section-title">AI, 막막하게<br />느껴지시나요?</h2>
+        <p class="section-desc">
+          쏟아지는 AI 툴 속에서 무엇을 어떻게 써야 할지 모르는 분들을 위해,
+          실제 현장에서 검증된 AI 활용법을 쉽고 명확하게 전달합니다.
+        </p>
+      </div>
+      <div class="about-right">
+        <div class="about-quote fade-up">
+          <p>
+            AI 활용이 막막한 직장인에게<br />
+            <em>실무에 바로 적용 가능한 AI 협업 방법</em>을 통해,<br />
+            업무 생산성을 극대화하고<br />
+            창의적인 일에 집중하는 즐거움을 제공합니다.
+          </p>
+        </div>
+        <div class="about-stats fade-up">
+          <div class="stat-card">
+            <div class="stat-number">3가지</div>
+            <div class="stat-label">핵심 콘텐츠 주제</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">실무</div>
+            <div class="stat-label">바로 적용 가능</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TOPICS ─────────────────────────────────── -->
+  <section class="topics" id="topics">
+    <div class="section-inner">
+    <div class="topics-header">
+      <div class="section-label">✦ Topics</div>
+      <h2 class="section-title">어떤 내용을<br />다루나요?</h2>
+    </div>
+
+    <div class="topics-grid">
+      <div class="topic-card fade-up">
+        <div class="topic-icon topic-icon-1">🚀</div>
+        <div class="topic-content">
+          <div class="topic-number">Topic 01</div>
+          <div class="topic-title">AI 워크 스마트</div>
+          <div class="topic-desc">실전 AI 활용법 & 성공 사례<br />바로 써먹는 AI 업무 노하우</div>
+        </div>
+      </div>
+
+      <div class="topic-card fade-up">
+        <div class="topic-icon topic-icon-2">⚡</div>
+        <div class="topic-content">
+          <div class="topic-number">Topic 02</div>
+          <div class="topic-title">AI 동료 만들기</div>
+          <div class="topic-desc">No-code / Low-code 업무 자동화<br />코딩 없이 업무를 자동으로</div>
+        </div>
+      </div>
+
+      <div class="topic-card fade-up">
+        <div class="topic-icon topic-icon-3">📊</div>
+        <div class="topic-content">
+          <div class="topic-number">Topic 03</div>
+          <div class="topic-title">AI로 데이터 인사이트 발견</div>
+          <div class="topic-desc">데이터 분석 & 시각화<br />숫자 속 인사이트를 쉽게</div>
+        </div>
+      </div>
+    </div>
+    </div><!-- /section-inner -->
+  </section>
+
+  <!-- ─── CTA ──────────────────────────────────── -->
+  <section class="cta" id="cta">
+    <div class="cta-card">
+      <span class="cta-emoji">☕</span>
+      <h2 class="cta-title">30분 커피챗으로<br />AI 활용 고민 해결하기</h2>
+      <p class="cta-desc">
+        지금 하시는 업무에 AI를 어떻게 적용할 수 있을지<br />
+        함께 이야기 나눠봐요. 편하게 신청하세요!
+      </p>
+      <a href="https://forms.gle/TKniXWMwYWUXFSqWA" target="_blank" rel="noopener" class="btn-white">
+        ✨ 커피챗 신청하기
+      </a>
+      <p class="cta-note">무료 · 온라인 · 부담 없이</p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────── -->
+  <footer>
+    <div class="footer-logo">AI 협업 전문가</div>
+    <p class="footer-copy">© 2026 · AI와 함께 더 스마트하게 일하기</p>
+  </footer>
+
+  <script>
+    // Intersection Observer for scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
